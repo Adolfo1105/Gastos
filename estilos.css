@@ -1,0 +1,128 @@
+/* ---------- Reglas generales ---------- */
+/* Saca los márgenes por defecto y hace que el padding no agrande las cajas */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+/* Los elementos con el atributo "hidden" realmente se ocultan */
+[hidden] { display: none !important; }
+
+/* Fuente y colores de toda la página */
+body {
+  font-family: system-ui, sans-serif;
+  background: #f1f5f4;
+  color: #1f2937;
+}
+
+/* ---------- Encabezado (título, fecha, período y total) ---------- */
+header {
+  background: #0f766e;
+  color: #fff;
+  text-align: center;
+  padding: 20px 16px;
+}
+header p { font-size: 0.9rem; margin-bottom: 12px; }
+header select { width: auto; }
+/* El total en grande */
+#total { display: block; font-size: 2.3rem; margin-top: 8px; }
+
+/* ---------- Contenido principal: columna centrada, ideal para celular ---------- */
+main { max-width: 480px; margin: 0 auto; padding: 12px; }
+
+/* Cada sección es una "tarjeta" blanca con bordes redondeados */
+section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+h2 { font-size: 1.1rem; margin-bottom: 12px; }
+
+/* ---------- Formularios: etiquetas, campos y botones ---------- */
+label { display: block; font-size: 0.9rem; margin-bottom: 10px; }
+
+/* Todos los campos y botones ocupan el ancho completo y tienen el mismo estilo.
+   16px evita que el celular haga zoom automático al tocar un campo */
+input, select, button {
+  font: inherit;
+  font-size: 16px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #1f2937;
+}
+
+button { cursor: pointer; }
+/* Botones principales (verde) */
+#guardar { background: #0f766e; color: #fff; border: none; }
+#cancelar { margin-top: 8px; }
+#pdf-boton { background: #0f766e; color: #fff; border: none; }
+#exportar { background: #0f766e; color: #fff; border: none; margin-bottom: 12px; }
+#importar { margin-bottom: 8px; }
+
+/* ---------- Sección "Por categoría": nombre + monto y barra de color ---------- */
+.fila { display: flex; justify-content: space-between; font-size: 0.9rem; }
+/* El ancho y el color de cada barra los pone app.js */
+.barra { height: 8px; border-radius: 4px; margin: 4px 0 12px; }
+
+/* ---------- Sección "Historial": lista de gastos ---------- */
+ul { list-style: none; margin-top: 8px; }
+/* Cada gasto es una fila: info | monto | botón editar | botón borrar */
+li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+/* La info ocupa el espacio libre y parte las palabras largas */
+.info { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+/* Segunda línea gris: categoría y fecha */
+.info small { display: block; color: #6b7280; }
+/* Los botones ✏️ y 🗑️ son chicos, no de ancho completo */
+li button { width: auto; padding: 6px 8px; }
+/* Mensajes como "Sin gastos en este período." */
+.vacio { color: #6b7280; font-size: 0.9rem; }
+
+/* ---------- Menú inferior: una pestaña por función ---------- */
+/* Deja lugar abajo para que el menú no tape el final de la página */
+body { padding-bottom: 72px; }
+/* Las secciones que no están elegidas se ocultan (lo hace menu.js) */
+section.oculta { display: none; }
+
+#menu {
+  max-width: 480px;   /* mismo ancho que el contenido */
+  margin: 0 auto;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  display: flex;
+  background: #fff;
+  border-top: 1px solid #cbd5e1;
+  padding-bottom: env(safe-area-inset-bottom); /* respeta la barra del iPhone */
+}
+#menu button {
+  flex: 1;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 8px 2px;
+  font-size: 0.7rem;   /* el texto de las pestañas es chico a propósito */
+  color: #6b7280;
+}
+/* El ícono arriba, grande */
+#menu button span { display: block; font-size: 1.4rem; line-height: 1.2; }
+/* La pestaña elegida se marca en verde */
+#menu button.activa { color: #0f766e; font-weight: bold; box-shadow: inset 0 3px 0 #0f766e; }
+
+/* ---------- Aviso flotante (ej.: "Gasto guardado") ---------- */
+#aviso {
+  position: fixed;
+  bottom: 84px;               /* justo arriba del menú */
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1f2937;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  z-index: 10;
+}
